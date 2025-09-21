@@ -10,8 +10,7 @@ import Image from "next/image";
 
 export default function FloraNowHub() {
   const [selectedUser, setSelectedUser] = useState<UserType>("Admin");
-  const ENLogo = "/logo_green_ar.svg";
-  const filteredApplications = applications.filter((app) =>
+const ENLogo = `${process.env.NODE_ENV === 'production' ? '/central-hub-demo' : ''}/logo_green_ar.svg`;  const filteredApplications = applications.filter((app) =>
     app.userAccess.includes(selectedUser)
   );
 
